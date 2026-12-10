@@ -11,7 +11,7 @@
 <header class="topbar">
   <div>
     <h1>Mushroom Chamber</h1>
-    <p class="sub">Smart mushroom farming chamber &middot; Panchkula, Haryana</p>
+    <p class="sub">Smart mushroom farming chamber</p>
   </div>
   <div class="topright">
     <span id="connDot" class="dot off"></span>
@@ -39,26 +39,54 @@
   </section>
 
   <section class="charts">
-    <h2>Last 24 hours</h2>
-    <p class="section-note">Drawn from the ThingSpeak feed. Charts refresh every 15 minutes; the cards above refresh every 15 seconds.</p>
+    <h2>Charts</h2>
+    <p class="section-note">Hover a chart to see the exact value and time. The dashed lines mark the healthy range. Charts update as new readings arrive, every 15 seconds.</p>
+    <div class="ranges" role="group" aria-label="Chart time range">
+      <button type="button" data-range="1h">1 hour</button>
+      <button type="button" data-range="6h">6 hours</button>
+      <button type="button" data-range="24h" class="active">24 hours</button>
+      <button type="button" data-range="7d">7 days</button>
+    </div>
     <div class="chartgrid">
       <figure>
         <figcaption>Temperature (&deg;C)</figcaption>
         <canvas id="chartTemp" width="640" height="220"></canvas>
+        <div class="tip hidden"></div>
       </figure>
       <figure>
         <figcaption>Humidity (%)</figcaption>
         <canvas id="chartHum" width="640" height="220"></canvas>
+        <div class="tip hidden"></div>
       </figure>
       <figure>
         <figcaption>Gas (raw sensor value)</figcaption>
         <canvas id="chartGas" width="640" height="220"></canvas>
+        <div class="tip hidden"></div>
+      </figure>
+      <figure>
+        <figcaption>Moisture (raw sensor value)</figcaption>
+        <canvas id="chartMoist" width="640" height="220"></canvas>
+        <div class="tip hidden"></div>
+      </figure>
+      <figure>
+        <figcaption>Light (raw sensor value)</figcaption>
+        <canvas id="chartLight" width="640" height="220"></canvas>
+        <div class="tip hidden"></div>
+      </figure>
+      <figure>
+        <figcaption>Distance (cm)</figcaption>
+        <canvas id="chartDist" width="640" height="220"></canvas>
+        <div class="tip hidden"></div>
       </figure>
     </div>
   </section>
 
   <section class="today">
-    <h2>Today so far</h2>
+    <div class="todayhead">
+      <h2>Today so far</h2>
+      <button id="csvBtn" type="button">Download today's data (CSV)</button>
+    </div>
+    <p class="section-note" id="csvNote">One row per reading, time in IST.</p>
     <table id="todayTable">
       <thead>
         <tr><th>Sensor</th><th>Lowest</th><th>Highest</th><th>Average</th><th>Readings</th></tr>
