@@ -112,9 +112,26 @@ section h2 { font-size: 22px; margin: 34px 0 4px; }
 .section-note { margin: 0 0 14px; color: #5a6152; font-size: 14px; }
 
 .chartgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.chartgrid figure { margin: 0; background: #fffdf6; border: 1px solid #d8d2bd; padding: 12px 14px; }
+.chartgrid figure { margin: 0; background: #fffdf6; border: 1px solid #d8d2bd; padding: 12px 14px; position: relative; }
 .chartgrid figcaption { font-size: 16px; margin-bottom: 8px; }
-.chartgrid canvas { width: 100%; height: auto; display: block; }
+.chartgrid canvas { width: 100%; height: auto; display: block; cursor: crosshair; }
+
+.ranges { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+.ranges button { background: #fffdf6; color: #33512f; border: 1px solid #b9b29a; }
+.ranges button:hover { background: #e2dcc8; }
+.ranges button.active { background: #33512f; color: #f5f1e6; border-color: #33512f; }
+
+.tip {
+  position: absolute; z-index: 2; pointer-events: none;
+  background: #2c3a26; color: #f5f1e6;
+  font-size: 13px; line-height: 1.4; padding: 6px 9px;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+
+.todayhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.todayhead h2 { margin-bottom: 0; }
+.todayhead button { flex: 0 0 auto; }
+.csvnote { margin-top: 6px; }
 
 table { width: 100%; border-collapse: collapse; background: #fffdf6; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e2dcc8; font-size: 14px; }
