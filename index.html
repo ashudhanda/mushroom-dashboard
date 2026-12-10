@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mushroom Chamber — Live Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Mushroom Chamber</h1>
+    <p class="sub">Smart mushroom farming chamber &middot; Panchkula, Haryana</p>
+  </div>
+  <div class="topright">
+    <span id="connDot" class="dot off"></span>
+    <span id="connText">Connecting&hellip;</span>
+    <span class="clock" id="clock">&ndash;</span>
+  </div>
+</header>
+
+<div id="alertBar" class="alertbar hidden"></div>
+
+<main>
+  <section class="nowrow">
+    <div class="thermo">
+      <div class="thermo-label">Temperature right now</div>
+      <div class="thermo-reading"><span id="bigTemp">&ndash;</span><span class="unit">&deg;C</span></div>
+      <div class="thermo-scale">
+        <div class="thermo-fill" id="thermoFill"></div>
+        <div class="thermo-band" style="left:45%;width:20%"></div>
+      </div>
+      <div class="thermo-ticks"><span>0&deg;</span><span>18&deg;</span><span>26&deg;</span><span>40&deg;</span></div>
+      <p class="thermo-note" id="tempNote">Waiting for the first reading.</p>
+    </div>
+
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="charts">
+    <h2>Last 24 hours</h2>
+    <p class="section-note">Drawn from the ThingSpeak feed. Charts refresh every 15 minutes; the cards above refresh every 15 seconds.</p>
+    <div class="chartgrid">
+      <figure>
+        <figcaption>Temperature (&deg;C)</figcaption>
+        <canvas id="chartTemp" width="640" height="220"></canvas>
+      </figure>
+      <figure>
+        <figcaption>Humidity (%)</figcaption>
+        <canvas id="chartHum" width="640" height="220"></canvas>
+      </figure>
+      <figure>
+        <figcaption>Gas (raw sensor value)</figcaption>
+        <canvas id="chartGas" width="640" height="220"></canvas>
+      </figure>
+    </div>
+  </section>
+
+  <section class="today">
+    <h2>Today so far</h2>
+    <table id="todayTable">
+      <thead>
+        <tr><th>Sensor</th><th>Lowest</th><th>Highest</th><th>Average</th><th>Readings</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="settings">
+    <h2>Channel settings</h2>
+    <p>This dashboard reads ThingSpeak channel <strong>3608126</strong>. The channel is private, so it needs a Read API Key before it can show anything.</p>
+    <label for="keyInput">ThingSpeak Read API Key</label>
+    <div class="keyrow">
+      <input id="keyInput" type="password" placeholder="Paste the Read API Key here" autocomplete="off">
+      <button id="saveKey" type="button">Save key</button>
+      <button id="clearKey" type="button" class="ghost">Forget key</button>
+    </div>
+    <p class="keynote" id="keyNote">The key is saved only in this browser, on this device. It is never sent anywhere except to ThingSpeak.</p>
+    <p class="refreshrow">
+      <button id="refreshBtn" type="button">Refresh now</button>
+      <span id="updatedAt">Last updated: &ndash;</span>
+      <span id="feedCount"></span>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Data: ThingSpeak channel 3608126, updated by the ESP8266 every 15 seconds. Dashboard refreshes itself every 15 seconds.</p>
+  <p>Built for one chamber, by hand. No accounts, no tracking.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
